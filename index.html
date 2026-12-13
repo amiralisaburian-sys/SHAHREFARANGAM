@@ -15,7 +15,7 @@
 :root{--wm:none;--bg:#0b0a08;--bg2:#121009;--card:#17140e;--line:#2a251a;--gold:#d4af37;--gold2:#f3d97f;--txt:#f5eedb;--mut:#a39a82;--wa:#25d366;--g:linear-gradient(135deg,#f3d97f,#c9a227 55%,#9c7a12)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:radial-gradient(120% 55% at 50% -8%,rgba(212,175,55,.13),transparent 60%),var(--bg);color:var(--txt);font-family:Vazirmatn,"IRANSans",Tahoma,"Segoe UI",sans-serif;line-height:1.7;padding-bottom:calc(116px + var(--lift));overscroll-behavior-y:none}
+body{background:radial-gradient(120% 55% at 50% -8%,rgba(212,175,55,.13),transparent 60%),var(--bg);color:var(--txt);font-family:Vazirmatn,"IRANSans",Tahoma,"Segoe UI","Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;line-height:1.7;padding-bottom:calc(116px + var(--lift));overscroll-behavior-y:none}
 button,input,textarea{font:inherit;color:inherit}
 a{color:inherit}
 #wm{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--wm) center 46%/min(92vw,560px) no-repeat}
@@ -65,11 +65,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(11,10,8,.88);backdrop-fi
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}}
-.pc{background:rgba(23,20,14,.92);border:1px solid rgba(212,175,55,.16);border-radius:18px;overflow:hidden;cursor:pointer;animation:up .45s both;transition:transform .2s,border-color .2s}
+.pc{background:rgba(23,20,14,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.16);border-radius:18px;overflow:hidden;cursor:pointer;animation:up .45s both;transition:transform .2s,border-color .2s}
 .pc:active{transform:scale(.98)}
 .pc .im{aspect-ratio:1;background:#000 center/cover no-repeat;position:relative}
 .pc .vb{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);border-radius:10px;padding:0 8px;font-size:11px}
-.pc .hv{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);font-size:16px;cursor:pointer}
+.pc .hv{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);font-size:16px;cursor:pointer;backdrop-filter:blur(4px)}
 .pc .tx{padding:10px 12px 12px}
 .pc h4{margin:0;font-size:13.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pc .cl{color:var(--mut);font-size:11px}
@@ -81,10 +81,8 @@ nav{position:fixed;bottom:0;left:12px;right:12px;z-index:35;display:flex;justify
 nav .in{display:flex;width:100%;max-width:560px;align-items:center;justify-content:space-around;height:64px;pointer-events:auto;border-radius:30px;background:rgba(20,17,11,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(212,175,55,.22);box-shadow:0 12px 34px rgba(0,0,0,.55)}
 nav .it{flex:1;text-align:center;font-size:11px;color:var(--mut);cursor:pointer;border:0;background:none}
 nav .it span{display:block;font-size:21px;line-height:1.2}
-nav .it .ic{width:23px;height:23px}
-.qa .ic{width:24px;height:24px}
-.vb .ic{width:12px;height:12px;vertical-align:-1px}
-.hv .ic{width:18px;height:18px;vertical-align:middle}
+nav .it .ni{width:24px;height:24px;display:block;margin:0 auto 2px}
+.cb .ni{display:block}
 nav .it.on{color:var(--gold2)}
 nav .mid{flex:none;width:62px;height:62px;margin-top:-26px;border-radius:50%;background:var(--wa);color:#05230f;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.4);border:4px solid var(--bg)}
 
@@ -93,7 +91,7 @@ nav .mid{flex:none;width:62px;height:62px;margin-top:-26px;border-radius:50%;bac
 .modal.on{display:flex}
 .sheet{background:var(--wm) center 42%/80% no-repeat,var(--bg);width:100%;max-width:640px;height:96vh;overflow:auto;border-radius:24px 24px 0 0;border:1px solid var(--line);position:relative;animation:slide .3s ease both}
 @keyframes slide{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
-.x{position:absolute;top:12px;left:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);font-size:18px;cursor:pointer}
+.x{position:absolute;top:12px;left:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
 .gal::-webkit-scrollbar{display:none}
 .gal>*{flex:none;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center;background:#000}
@@ -103,7 +101,7 @@ nav .mid{flex:none;width:62px;height:62px;margin-top:-26px;border-radius:50%;bac
 .bd{padding:6px 18px 20px}
 .bd h2{margin:8px 0 2px;font-size:21px}
 .bd .price{font-size:21px}
-.card{background:rgba(23,20,14,.92);border:1px solid rgba(212,175,55,.16);border-radius:16px;padding:4px 14px;margin:14px 0}
+.card{background:rgba(23,20,14,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.16);border-radius:16px;padding:4px 14px;margin:14px 0}
 .card h5{margin:12px 0 4px;font-size:14px;color:var(--gold2)}
 table{width:100%;border-collapse:collapse}
 td{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -144,7 +142,7 @@ textarea.inp{min-height:90px}
 nav .it{transition:color .2s}
 nav .it.on span{filter:drop-shadow(0 0 8px rgba(212,175,55,.65))}
 .qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px 0}
-.qa button{background:rgba(23,20,14,.92);border:1px solid rgba(212,175,55,.16);border-radius:18px;padding:12px 6px;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;transition:transform .15s,border-color .2s}
+.qa button{background:rgba(23,20,14,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.16);border-radius:18px;padding:12px 6px;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;transition:transform .15s,border-color .2s}
 .qa button:active{transform:scale(.96);border-color:var(--gold)}
 .qa button span{font-size:22px}
 .foot{text-align:center;color:var(--mut);font-size:12px;padding:28px 16px 6px}
@@ -160,8 +158,11 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 details p{margin:8px 0 0;color:#ddd5bf;font-size:13px}
 
 /* v4 */
+.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite #aura i,.lite .hero .hl,.lite nav .mid::after{animation:none!important}
+.lite #aura{display:none}
 #aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#aura i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.14),transparent 62%);}
+#aura i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.14),transparent 62%);animation:drift 22s ease-in-out infinite alternate}
 #aura i:nth-child(1){top:-45vmax;right:-35vmax}
 #aura i:nth-child(2){bottom:-50vmax;left:-45vmax;animation-delay:-9s;background:radial-gradient(circle,rgba(160,110,20,.13),transparent 62%)}
 @keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
@@ -176,8 +177,8 @@ details p{margin:8px 0 0;color:#ddd5bf;font-size:13px}
 .hero h2 b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:14px;max-width:82%;margin-bottom:20px}
 .hero .hb{display:flex;gap:10px;flex-wrap:wrap}
-.hero .hl{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,235,160,.13),transparent);animation:sweep 6s ease-in-out infinite;transform:translateX(-120%) skewX(-18deg);will-change:transform;z-index:0}
-@keyframes sweep{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(420%) skewX(-18deg)}}
+.hero .hl{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,235,160,.13),transparent);animation:sweep 5.5s ease-in-out infinite;transform:skewX(-18deg);z-index:0}
+@keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
 .fcs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 8px;scrollbar-width:none}
 .fcs::-webkit-scrollbar{display:none}
 .fc{flex:none;width:74%;max-width:300px;aspect-ratio:4/5;border-radius:26px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;scroll-snap-align:center;cursor:pointer;border:1px solid rgba(212,175,55,.24);box-shadow:0 14px 34px rgba(0,0,0,.5)}
@@ -255,9 +256,6 @@ select.inp option{background:#17140e}
 .whw{position:relative;width:min(300px,80vw);margin:14px auto 0}
 .wcv{width:100%;height:auto;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 30px rgba(212,175,55,.25);display:block}
 .wpt{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:30px;color:#e5484d;z-index:2;text-shadow:0 2px 4px #000;line-height:1}
-.pc{content-visibility:auto;contain-intrinsic-size:auto 230px}
-.pc .im,.fc{background-color:#14110b}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -267,7 +265,7 @@ select.inp option{background:#17140e}
 <div id="splash"><div class="lg" id="spLogo"></div><p id="spHint">برای ورود لمس کنید</p></div>
 
 <header>
-  <button class="cb" id="cartBtn" aria-label="سبد خرید">🛒<b id="cartN"></b></button>
+  <button class="cb" id="cartBtn" aria-label="سبد خرید"><svg class="ni" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.2 11h10.6l2-8H6.2"/></svg><b id="cartN"></b></button>
   <div class="top" id="brand"><div><b>فروشگاه شهر فرنگم</b><small>انواع کالا و خدمات فروش</small></div></div>
   <div class="sb"><input id="q" placeholder="جستجوی محصول یا خدمات…"></div>
 </header>
@@ -275,11 +273,11 @@ select.inp option{background:#17140e}
 <main id="main"></main>
 
 <nav><div class="in">
-  <button class="it on" id="nHome"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>خانه</button>
-  <button class="it" id="nCat"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>محصولات</button>
+  <button class="it on" id="nHome"><span><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7.5L21 11"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg></span>خانه</button>
+  <button class="it" id="nCat"><span><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12l3.5 5.2L12 20.5 2.5 8.7z"/><path d="M2.5 8.7h19M9 3.5l-2 5.2 5 11.8 5-11.8-2-5.2"/></svg></span>محصولات</button>
   <a class="mid" id="consult" href="#" target="_blank" rel="noopener" aria-label="مشاوره رایگان"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6a9.4 9.4 0 0 0-8 14.3L2.8 21.3l4.5-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" stroke="none" d="M16.2 14.3c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.8-.4-2.4-1.1-3.5-3-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.1 1.6 2.5 3.9 3.5 1.5.6 2 .7 2.7.6.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.1-.4-.2z"/></svg></a>
-  <button class="it" id="nFav"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg></span>علاقه‌مندی</button>
-  <button class="it" id="nCons"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg></span>پشتیبانی</button>
+  <button class="it" id="nFav"><span><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S3.5 15 3.5 9a4.6 4.6 0 0 1 8.5-2.4A4.6 4.6 0 0 1 20.5 9c0 6-8.5 11.3-8.5 11.3z"/></svg></span>علاقه‌مندی</button>
+  <button class="it" id="nCons"><span><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg></span>پشتیبانی</button>
 </div></nav>
 
 <div class="modal" id="mDetail"><div class="sheet" id="detail"></div></div>
@@ -314,19 +312,14 @@ const load=async()=>{products=(await tx('products','readonly',s=>s.getAll())).so
  const st=await tx('settings','readonly',s=>s.get('main'));if(st)S={...S,...st.v}};
 const saveS=()=>tx('settings','readwrite',s=>s.put({key:'main',v:S}));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
-const HT=on=>`<svg class="ic" viewBox="0 0 24 24" fill="${on?'#e5484d':'none'}" stroke="${on?'#e5484d':'#fff'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>`;
-const _uc=new WeakMap();
-const url=b=>{let u=_uc.get(b);if(!u){u=URL.createObjectURL(b);_uc.set(b,u)}return u};
-const _tc=new WeakMap();
-function thumbUrl(b){let pr=_tc.get(b);if(!pr){pr=(async()=>{try{const bm=await createImageBitmap(b);const k=Math.min(1,560/Math.max(bm.width,bm.height));if(k>=1){bm.close&&bm.close();return url(b)}const w=Math.round(bm.width*k),h=Math.round(bm.height*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bm,0,0,w,h);bm.close&&bm.close();const tb=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return tb?URL.createObjectURL(tb):url(b)}catch(e){return url(b)}})();_tc.set(b,pr)}return pr}
-function paintThumbs(root){root.querySelectorAll('[data-t]').forEach(async el=>{const p=products.find(x=>x.id===el.dataset.t);const im=p&&p.media.find(m=>m.type==='image');if(im){const u=await thumbUrl(im.blob);el.style.backgroundImage='url('+u+')'}})}
+const url=b=>URL.createObjectURL(b);
 const money=p=>p?Number(p).toLocaleString('fa-IR')+' تومان':'تماس بگیرید';
 
 /* ---------- لوگو ---------- */
 function applyLogo(){
  document.documentElement.style.setProperty('--wm',`url(${WM_EMBED})`);
  const src=S.logo||LOGO_EMBED;
- const h=src?`<img src="${src}" alt="فروشگاه شهر فرنگم">`:'';
+ const h=src?`<img loading="lazy" decoding="async" src="${src}" alt="فروشگاه شهر فرنگم">`:'';
  $('#spLogo').innerHTML=h;
  
  if(src){let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}l.href=src;
@@ -354,18 +347,17 @@ function render(){
  const hasSale=SH.some(isSale);
  const catsHtml=(cs.length||hasSale||AU.length)?`<div class="cats"><div class="ct ${cat==='all'?'on':''}" data-c="all"><i>✨</i>همه</div>${hasSale?`<div class="ct ${cat==='sale'?'on':''}" data-c="sale"><i>🔥</i>حراج</div>`:''}${AU.length?`<div class="ct ${cat==='auc'?'on':''}" data-c="auc"><i>🔨</i>مزایده</div>`:''}${cs.map(c=>{
    const p=products.find(x=>x.cat===c&&x.media.some(m=>m.type==='image'));const im=p&&p.media.find(m=>m.type==='image');
-   return `<div class="ct ${cat===c?'on':''}" data-c="${esc(c)}"><i ${p?`data-t="${p.id}"`:''}>${im?'':'💎'}</i>${esc(c)}</div>`}).join('')}</div>`:'';
+   return `<div class="ct ${cat===c?'on':''}" data-c="${esc(c)}"><i style="${im?`background-image:url(${url(im.blob)})`:''}">${im?'':'💎'}</i>${esc(c)}</div>`}).join('')}</div>`:'';
  const home=(view==='home'&&!q&&cat==='all');
  const hero=home?`<div class="hero"><div class="hl"></div><small class="eye">فروشگاه شهر فرنگم</small><h2>کشف کنید.<br><b>انتخاب کنید.</b></h2><p>محصولات و خدمات منتخب، با مشاوره رایگان کارشناس ما.</p><div class="hb"><a class="btn wa" id="heroBtn" target="_blank" rel="noopener" href="${waLink('سلام، می‌خوام مشاوره رایگان بگیرم.')}">${WA} مشاوره رایگان</a><button class="btn ghost" id="heroAll">مشاهده محصولات</button></div></div>`:'';
- const feat=(home&&SH.length>2)?`<div class="sec"><h3>منتخب‌ها</h3></div><div class="fcs">${SH.slice(0,6).map(p=>{const im=p.media.find(m=>m.type==='image');return `<div class="fc" data-id="${p.id}" data-t="${p.id}"><div class="fo"><span>${esc(p.cat)}</span><h4>${esc(p.name)}</h4><div class="price">${priceHtml(p)}</div></div></div>`}).join('')}</div>`:'';
- const qa=(view==='home'&&!q&&cat==='all')?`<div class="qa${S.wheelOn?' q4':''}"><button id="qaC"><span>${WA}</span>مشاوره رایگان</button><button id="qaT"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>تماس</button><button id="qaS"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg></span>پشتیبانی</button>${S.wheelOn?'<button id="qaW"><span>🎡</span>گردونه شانس</button>':''}</div>`:'';
+ const feat=(home&&SH.length>2)?`<div class="sec"><h3>منتخب‌ها</h3></div><div class="fcs">${SH.slice(0,6).map(p=>{const im=p.media.find(m=>m.type==='image');return `<div class="fc" data-id="${p.id}" style="background-image:url(${im?url(im.blob):''})"><div class="fo"><span>${esc(p.cat)}</span><h4>${esc(p.name)}</h4><div class="price">${priceHtml(p)}</div></div></div>`}).join('')}</div>`:'';
+ const qa=(view==='home'&&!q&&cat==='all')?`<div class="qa${S.wheelOn?' q4':''}"><button id="qaC"><span>${WA}</span>مشاوره رایگان</button><button id="qaT"><span>📞</span>تماس</button><button id="qaS"><span>🛟</span>پشتیبانی</button>${S.wheelOn?'<button id="qaW"><span>🎡</span>گردونه شانس</button>':''}</div>`:'';
  const title=view==='fav'?'علاقه‌مندی‌ها':(q?'نتایج جستجو':(cat==='all'?'همه محصولات':cat==='sale'?'🔥 حراج و تخفیف‌ها':cat==='auc'?'🔨 مزایده‌ها':cat));
  $('#main').innerHTML=hero+promoHtml()+aucBanner()+qa+feat+(view==='fav'?'':catsHtml)+`<div class="sec"><h3>${esc(title)}</h3><small style="color:var(--mut)">${list.length.toLocaleString('fa-IR')} مورد</small></div>
  <div class="grid">${list.length?list.map((p,i)=>{const im=p.media.find(m=>m.type==='image');const hasV=p.media.some(m=>m.type==='video');
-  return `<div class="pc${i%5===0&&list.length>2?' wide':''}" data-id="${p.id}" style="animation-delay:${Math.min(i,8)*50}ms"><div class="im" data-t="${p.id}">${ribbon(p)}${hasV?'<span class="vb"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> ویدیو</span>':''}<button class="hv" data-h="${p.id}">${HT(fav.includes(p.id))}</button></div>
+  return `<div class="pc${i%5===0&&list.length>2?' wide':''}" data-id="${p.id}" style="animation-delay:${Math.min(i,8)*50}ms"><div class="im" style="background-image:url(${im?url(im.blob):''})">${ribbon(p)}${hasV?'<span class="vb">▶ ویدیو</span>':''}<button class="hv" data-h="${p.id}">${fav.includes(p.id)?'❤️':'🤍'}</button></div>
   <div class="tx"><h4>${esc(p.name)}</h4><div class="cl">${esc(p.cat)}</div><div class="price">${priceHtml(p)}</div>${stockTag(p)}</div></div>`}).join('')
   :`<div class="empty">${view==='fav'?'هنوز محصولی را به علاقه‌مندی‌ها اضافه نکرده‌اید.':'به‌زودی محصولات جدید اضافه می‌شود.'}</div>`}</div><div class="foot">فروشگاه شهر فرنگم · انواع کالا و خدمات فروش</div>`;
- paintThumbs($('#main'));
  startCountdown();if(cat==='auc'){refreshAucGrid();if(aucLive())aucFetch().then(()=>{if(cat==='auc')refreshAucGrid()})}const hb=$('#heroBtn');if(hb)hb.onclick=guard;
  const ha=$('#heroAll');if(ha)ha.onclick=()=>document.querySelector('.grid').scrollIntoView({behavior:'smooth'});
  const qc=$('#qaC');if(qc){qc.onclick=()=>{if(!S.wa)return toast('شماره واتس‌اپ هنوز تنظیم نشده');open(waLink('سلام، می‌خوام مشاوره رایگان بگیرم.'),'_blank')};
@@ -374,11 +366,11 @@ function render(){
   if(e.target.closest('#pmSale')){cat='sale';render();return}
   if(e.target.closest('#pmWheel')){openWheel();return}
   if(e.target.closest('#pmAuc')){cat='auc';render();return}
-  const h=e.target.closest('[data-h]');if(h){e.stopPropagation();const id=h.dataset.h;fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];saveFav();h.innerHTML=HT(fav.includes(id));if(view==='fav')render();return}
+  const h=e.target.closest('[data-h]');if(h){e.stopPropagation();const id=h.dataset.h;fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];saveFav();h.textContent=fav.includes(id)?'❤️':'🤍';if(view==='fav')render();return}
   const c=e.target.closest('.ct');if(c){cat=c.dataset.c;render();return}
   const p=e.target.closest('.pc,.fc');if(p)openDetail(p.dataset.id)};
 }
-let _qt;$('#q').oninput=()=>{clearTimeout(_qt);_qt=setTimeout(render,140)};
+$('#q').oninput=render;
 $('#nHome').onclick=()=>{view='home';cat='all';$('#q').value='';setNav('nHome');render();scrollTo({top:0,behavior:'smooth'})};
 $('#nCat').onclick=()=>{view='home';setNav('nCat');render();const g=document.querySelector('.sec');if(g)g.scrollIntoView({behavior:'smooth'})};
 $('#nFav').onclick=()=>{view='fav';setNav('nFav');render();scrollTo({top:0})};
@@ -411,7 +403,7 @@ function openDetail(id){
  const p=products.find(x=>x.id===id);if(!p)return;const au=isAuc(p);
  const ms=p.media.map(m=>({...m,u:url(m.blob)}));
  $('#detail').innerHTML=`<button class="x" id="cx">✕</button>
- ${ms.length?`<div class="gal" id="gal">${ms.map(m=>m.type==='video'?`<video src="${m.u}" preload="metadata" controls playsinline muted loop></video>`:`<img src="${m.u}" alt="" decoding="async">`).join('')}</div>
+ ${ms.length?`<div class="gal" id="gal">${ms.map(m=>m.type==='video'?`<video src="${m.u}" controls playsinline muted loop></video>`:`<img loading="lazy" decoding="async" src="${m.u}" alt="">`).join('')}</div>
  ${ms.length>1?`<div class="dots" id="dots">${ms.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}`:'<div style="aspect-ratio:1;background:#000;display:flex;align-items:center;justify-content:center;color:#555">بدون تصویر</div>'}
  <div class="bd"><div class="cl" style="color:var(--mut);font-size:12px">${esc(p.cat)}</div><h2>${esc(p.name)}</h2>${au?'':`${p.badge?`<span class="bdg">${esc(p.badge)}</span>`:''}<div class="price">${priceHtml(p)}</div>${stockTag(p)}`}
  ${au?aucPanel(p):''}
@@ -795,13 +787,13 @@ function renderAdmin(){
   <label>مشخصات (مثلاً وزن، جنس، عیار…)</label><div id="sps">${edit.specs.map((s,i)=>`<div class="sp"><input class="inp" placeholder="عنوان" value="${esc(s[0])}" data-i="${i}" data-k="0"><input class="inp" placeholder="مقدار" value="${esc(s[1])}" data-i="${i}" data-k="1"><button class="btn red" data-ds="${i}">✕</button></div>`).join('')}</div>
   <button class="btn ghost" id="as">＋ افزودن مشخصه</button>
   <label>عکس و ویدیو</label><input type="file" id="ff" accept="image/*,video/*" multiple class="inp">
-  <div class="mg">${edit.media.map((m,i)=>`<div class="mi" style="background-image:url(${m.type==='image'?url(m.blob):''})">${m.type==='video'?'<b><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></b>':''}<button data-dm="${i}">✕</button></div>`).join('')}</div>
+  <div class="mg">${edit.media.map((m,i)=>`<div class="mi" style="background-image:url(${m.type==='image'?url(m.blob):''})">${m.type==='video'?'<b>▶</b>':''}<button data-dm="${i}">✕</button></div>`).join('')}</div>
   <div class="row"><button class="btn gold" id="sv">ذخیره</button><button class="btn ghost" id="cn">انصراف</button></div>
   ${edit.created?`<div class="row"><button class="btn red" id="dl">حذف محصول</button></div>`:''}`;
  }else if(tab==='ord'){
   body=ordBody();
  }else{
-  body=`<label>آیکون برنامه</label><div style="display:flex;gap:12px;align-items:center"><div class="lg" style="width:64px;height:64px;border-radius:18px;font-size:26px">${(S.logo||LOGO_EMBED)?`<img src="${S.logo||LOGO_EMBED}">`:''}</div><input type="file" id="sl" accept="image/*" class="inp"></div>
+  body=`<label>آیکون برنامه</label><div style="display:flex;gap:12px;align-items:center"><div class="lg" style="width:64px;height:64px;border-radius:18px;font-size:26px">${(S.logo||LOGO_EMBED)?`<img loading="lazy" decoding="async" src="${S.logo||LOGO_EMBED}">`:''}</div><input type="file" id="sl" accept="image/*" class="inp"></div>
   <label>شماره واتس‌اپ (مثال: 09123456789)</label><input class="inp" id="sw" inputmode="tel" value="${esc(S.wa)}">
   <label>شماره تماس</label><input class="inp" id="st" inputmode="tel" value="${esc(S.tel)}">
   <label>آیدی اینستاگرام</label><input class="inp" id="si" value="${esc(S.insta)}">
@@ -910,7 +902,7 @@ async function exportCatalog(){toast('در حال آماده‌سازی…');
 const shrink=b=>new Promise(r=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',0.7))};i.onerror=()=>{URL.revokeObjectURL(u);b2d(b).then(r)};i.src=u});
 const CAT_URLS=['https://amiralisaburian-sys.github.io/download/catalog.json','catalog.json'];
 async function syncCatalog(){
- try{let r=null;for(const u of CAT_URLS){try{const x=await fetch(u,{cache:'no-store'});if(x.ok){r=x;break}}catch(e){}}
+ try{let r=null;for(const u of CAT_URLS){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);let x;try{x=await fetch(u,{cache:'no-store',signal:ac.signal})}finally{clearTimeout(tm)}if(x.ok){r=x;break}}catch(e){}}
   if(!r)return;const d=await r.json();
   if(!d.ver||d.ver===S.catalogVer)return;
   if(S.localEdit)return;
@@ -924,12 +916,13 @@ async function syncCatalog(){
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- شروع ---------- */
+try{const lm=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);if(lm)document.documentElement.classList.add("lite")}catch(e){}
 (async()=>{
  applyLogo();
  const sp=$('#splash');const enter=()=>sp.classList.add('off');sp.addEventListener('pointerdown',enter);addEventListener('keydown',enter,{once:true});
  try{db=await openDB()}catch(e){db=null;memMode=true}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
- try{await load();render();await syncCatalog()}catch(e){}
+ try{await load();render();syncCatalog().then(()=>render()).catch(()=>{})}catch(e){}
  if(memMode)toast('⚠️ حافظه مرورگر در دسترس نیست؛ تغییرات ماندگار نخواهد بود');
  applyLogo();bindConsult();render();cartBadge();
 })();
