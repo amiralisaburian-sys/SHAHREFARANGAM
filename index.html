@@ -256,6 +256,17 @@ select.inp option{background:#17140e}
 .whw{position:relative;width:min(300px,80vw);margin:14px auto 0}
 .wcv{width:100%;height:auto;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 30px rgba(212,175,55,.25);display:block}
 .wpt{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:30px;color:#e5484d;z-index:2;text-shadow:0 2px 4px #000;line-height:1}
+
+#zoom{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+#zoom.on{display:flex}
+#zoom img{max-width:100%;max-height:100%;transform-origin:center;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+#zoom img.sm{transition:transform .2s}
+#zoom .zb{position:absolute;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:50%;width:42px;height:42px;font-size:20px;line-height:40px;text-align:center;cursor:pointer;z-index:2}
+#zoom #zx{top:calc(12px + env(safe-area-inset-top,0px));right:12px}
+#zoom #zp{left:10px;top:50%;margin-top:-21px}
+#zoom #zn{right:10px;top:50%;margin-top:-21px}
+#zoom #zc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+#gal img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -286,6 +297,7 @@ select.inp option{background:#17140e}
 <div class="modal" id="mCart"><div class="sheet" id="cart"></div></div>
 <div class="modal" id="mWheel"><div class="sheet" id="wheel"></div></div>
 <div class="toast" id="toast"></div>
+<div id="zoom"><button class="zb" id="zx" aria-label="بستن">✕</button><button class="zb" id="zp" aria-label="قبلی">‹</button><button class="zb" id="zn" aria-label="بعدی">›</button><img alt=""><div id="zc"></div></div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -925,6 +937,72 @@ try{const lm=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.har
  try{await load();render();syncCatalog().then(()=>render()).catch(()=>{})}catch(e){}
  if(memMode)toast('⚠️ حافظه مرورگر در دسترس نیست؛ تغییرات ماندگار نخواهد بود');
  applyLogo();bindConsult();render();cartBadge();
+})();
+
+/* ---------- زوم عکس محصول ---------- */
+(function(){
+ const Z=$('#zoom'),zi=Z.querySelector('img'),zc=$('#zc');
+ let imgs=[],idx=0,sc=1,tx=0,ty=0,lastTap=0,moved=0,sx=0,sy=0,swipeX=0;
+ const pts=new Map();let d0=0,s0=1;
+ const apply=()=>{zi.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')'};
+ const reset=()=>{sc=1;tx=0;ty=0;apply()};
+ const clampPan=()=>{if(sc<=1){tx=0;ty=0;return}const mx=(zi.clientWidth*sc-Z.clientWidth)/2,my=(zi.clientHeight*sc-Z.clientHeight)/2;tx=Math.max(-Math.max(mx,0),Math.min(Math.max(mx,0),tx));ty=Math.max(-Math.max(my,0),Math.min(Math.max(my,0),ty))};
+ const show=i=>{idx=(i+imgs.length)%imgs.length;zi.src=imgs[idx];reset();zc.textContent=imgs.length>1?(idx+1)+' / '+imgs.length:'';$('#zp').style.display=$('#zn').style.display=imgs.length>1?'block':'none'};
+ window.openZoom=(list,i)=>{imgs=list;Z.classList.add('on');show(i)};
+ window.closeZoom=()=>{Z.classList.remove('on');zi.removeAttribute('src')};
+ $('#zx').onclick=()=>window.closeZoom();
+ $('#zp').onclick=()=>show(idx-1);$('#zn').onclick=()=>show(idx+1);
+ const dist=()=>{const a=[...pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+ Z.addEventListener('pointerdown',e=>{if(e.target.closest('.zb'))return;try{Z.setPointerCapture(e.pointerId)}catch(_){}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});zi.classList.remove('sm');
+  if(pts.size===2){d0=dist();s0=sc}else{moved=0;sx=e.clientX;sy=e.clientY;swipeX=0}});
+ Z.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(pts.size>=2){if(d0){sc=Math.max(1,Math.min(6,s0*dist()/d0));clampPan();apply()}moved=99}
+  else{moved+=Math.abs(dx)+Math.abs(dy);if(sc>1){tx+=dx;ty+=dy;clampPan();apply()}else swipeX+=dx}});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+  if(pts.size===1){const r=[...pts.values()][0];sx=r.x;sy=r.y;moved=99;return}
+  if(pts.size>0)return;
+  if(sc<1.02){reset()}
+  if(moved<10){const now=Date.now();
+   if(now-lastTap<320){zi.classList.add('sm');if(sc>1)reset();else{const k=2.5,cx=e.clientX-Z.clientWidth/2,cy=e.clientY-Z.clientHeight/2;sc=k;tx=-(k-1)*cx;ty=-(k-1)*cy;clampPan();apply()}lastTap=0}
+   else lastTap=now}
+  else if(sc<=1&&Math.abs(swipeX)>60&&imgs.length>1){show(swipeX<0?idx+1:idx-1)}
+  swipeX=0};
+ Z.addEventListener('pointerup',up);Z.addEventListener('pointercancel',up);
+ Z.addEventListener('wheel',e=>{e.preventDefault();sc=Math.max(1,Math.min(6,sc*(e.deltaY<0?1.15:0.87)));clampPan();apply()},{passive:false});
+ document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('#gal img');if(!im)return;
+  const all=[...document.querySelectorAll('#gal img')];window.openZoom(all.map(x=>x.src),Math.max(0,all.indexOf(im)))});
+})();
+
+/* ---------- دکمه‌ی بازگشت (اندروید) و تاریخچه‌ی صفحات ---------- */
+(function(){
+ const OV=['zoom','mDetail','mCart','mSupport','mWheel','mAdmin'];
+ const el=id=>document.getElementById(id);
+ const isOpen=id=>el(id).classList.contains('on');
+ const order=[];let sentinel=false,ignorePop=false,restoring=false,curTab='nHome';
+ const closeOv=id=>{if(id==='zoom')window.closeZoom();else if(id==='mDetail')closeDetail();else el(id).classList.remove('on')};
+ const sync=()=>{
+  OV.forEach(id=>{const o=isOpen(id),k=order.indexOf(id);if(o&&k<0)order.push(id);if(!o&&k>=0)order.splice(k,1)});
+  const n=order.length;
+  if(n>0&&!sentinel){history.pushState({sf:1},'');sentinel=true}
+  else if(n===0&&sentinel){sentinel=false;ignorePop=true;history.back()}
+ };
+ const ob=new MutationObserver(sync);
+ OV.forEach(id=>ob.observe(el(id),{attributes:true,attributeFilter:['class']}));
+ try{history.replaceState({tab:curTab},'')}catch(e){}
+ addEventListener('popstate',e=>{
+  if(ignorePop){ignorePop=false;return}
+  if(sentinel){sentinel=false;
+   const top=order[order.length-1];if(top)closeOv(top);
+   sync();
+   if(order.filter(id=>isOpen(id)).length>0&&!sentinel){history.pushState({sf:1},'');sentinel=true}
+   return}
+  const st=e.state||{};
+  if(st.tab&&st.tab!==curTab){restoring=true;curTab=st.tab;el(st.tab).click();restoring=false}
+ });
+ ['nHome','nCat','nFav'].forEach(id=>el(id).addEventListener('click',()=>{
+  if(restoring||curTab===id)return;curTab=id;history.pushState({tab:id},'')}));
 })();
 </script>
 </body>
