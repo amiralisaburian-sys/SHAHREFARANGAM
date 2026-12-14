@@ -912,13 +912,14 @@ async function exportCatalog(){toast('در حال آماده‌سازی…');
  toast('حجم کاتالوگ: '+(bl.size/1048576).toFixed(1)+' مگابایت'+(bl.size>20971520?' — زیاد است؛ عکس‌ها را کم کنید':'')+' (ویدیوها در کاتالوگ نمی‌آیند)');
  await saveFile('catalog.json',bl)}
 const shrink=b=>new Promise(r=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',0.7))};i.onerror=()=>{URL.revokeObjectURL(u);b2d(b).then(r)};i.src=u});
-const CAT_URLS=['https://amiralisaburian-sys.github.io/download/catalog.json','catalog.json'];
+const CAT_URLS=['https://amiralisaburian-sys.github.io/download/catalog.json','https://raw.githubusercontent.com/amiralisaburian-sys/download/main/catalog.json','https://cdn.jsdelivr.net/gh/amiralisaburian-sys/download@main/catalog.json','catalog.json'];
 let syncing=false;
 async function syncCatalog(manual){
  if(syncing)return;syncing=true;
  try{
   let r=null;
-  for(const u of CAT_URLS){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);let x;try{x=await fetch(u,{cache:'no-store',signal:ac.signal})}finally{clearTimeout(tm)}if(x.ok){r=x;break}}catch(e){}}
+  const one=async u=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const x=await fetch(u,{cache:'no-store',signal:ac.signal});if(!x.ok)throw 0;return x}finally{clearTimeout(tm)}};
+  try{r=await Promise.any(CAT_URLS.map(one))}catch(e){r=null}
   if(!r){if(manual||!products.length)toast('کاتالوگ دریافت نشد؛ اینترنت یا VPN را بررسی کنید');return}
   let d;try{d=await r.json()}catch(e){toast('فایل کاتالوگ خراب است؛ دوباره خروجی انتشار بگیرید و آپلود کنید');return}
   if(!d.ver||!Array.isArray(d.products)){toast('فایل کاتالوگ معتبر نیست');return}
