@@ -1004,6 +1004,13 @@ try{const lm=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.har
  ['nHome','nCat','nFav'].forEach(id=>el(id).addEventListener('click',()=>{
   if(restoring||curTab===id)return;curTab=id;history.pushState({tab:id},'')}));
 })();
+
+/* ---------- دکمه‌ی بازگشت در اپ اندروید (Capacitor) ---------- */
+(function(){try{
+ const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+ if(!A||!A.addListener)return;
+ A.addListener('backButton',e=>{if(e&&e.canGoBack)history.back();else if(A.exitApp)A.exitApp()});
+}catch(x){}})();
 </script>
 </body>
 </html>
