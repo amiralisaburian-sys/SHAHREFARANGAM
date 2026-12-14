@@ -913,18 +913,28 @@ async function exportCatalog(){toast('در حال آماده‌سازی…');
  await saveFile('catalog.json',bl)}
 const shrink=b=>new Promise(r=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',0.7))};i.onerror=()=>{URL.revokeObjectURL(u);b2d(b).then(r)};i.src=u});
 const CAT_URLS=['https://amiralisaburian-sys.github.io/download/catalog.json','catalog.json'];
-async function syncCatalog(){
- try{let r=null;for(const u of CAT_URLS){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);let x;try{x=await fetch(u,{cache:'no-store',signal:ac.signal})}finally{clearTimeout(tm)}if(x.ok){r=x;break}}catch(e){}}
-  if(!r)return;const d=await r.json();
-  if(!d.ver||d.ver===S.catalogVer)return;
-  if(S.localEdit)return;
+let syncing=false;
+async function syncCatalog(manual){
+ if(syncing)return;syncing=true;
+ try{
+  let r=null;
+  for(const u of CAT_URLS){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);let x;try{x=await fetch(u,{cache:'no-store',signal:ac.signal})}finally{clearTimeout(tm)}if(x.ok){r=x;break}}catch(e){}}
+  if(!r){if(manual||!products.length)toast('کاتالوگ دریافت نشد؛ اینترنت یا VPN را بررسی کنید');return}
+  let d;try{d=await r.json()}catch(e){toast('فایل کاتالوگ خراب است؛ دوباره خروجی انتشار بگیرید و آپلود کنید');return}
+  if(!d.ver||!Array.isArray(d.products)){toast('فایل کاتالوگ معتبر نیست');return}
+  if(d.ver===S.catalogVer&&products.length){if(manual)toast('محصولات به‌روز است ✓');return}
+  if(S.localEdit){if(manual)toast('روی این گوشی محصولات ویرایش شده؛ برای دریافت کاتالوگ حافظه‌ی اپ را پاک کنید');return}
   const pin=S.pin;
-  const np=[];for(const p of d.products){p.media=await Promise.all(p.media.map(async m=>({type:m.type,blob:await (await fetch(m.data)).blob()})));np.push(p)}
+  const np=[];for(const p of d.products){p.media=await Promise.all((p.media||[]).map(async m=>({type:m.type,blob:await (await fetch(m.data)).blob()})));np.push(p)}
   for(const p of products)await tx('products','readwrite',s=>s.delete(p.id));
   for(const p of np)await tx('products','readwrite',s=>s.put(p));
   S={...S,...d.settings,pin,catalogVer:d.ver};await saveS();await load();
- }catch(e){}
+  toast('محصولات به‌روز شد ✓ ('+np.length+' کالا)');
+ }catch(e){toast('خطا در دریافت کاتالوگ: '+((e&&e.message)||'نامشخص'))}
+ finally{syncing=false}
 }
+addEventListener('online',()=>syncCatalog().then(()=>render()));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCatalog().then(()=>render())});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- شروع ---------- */
