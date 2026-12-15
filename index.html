@@ -768,7 +768,12 @@ setInterval(async()=>{
 /* ---------- ورود مدیریت ---------- */
 let taps=0,tt;
 $('#brand').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);
- if(taps>=5){taps=0;const p=prompt('رمز مدیریت:');if(p===S.pin){tab='list';edit=null;renderAdmin();$('#mAdmin').classList.add('on')}else if(p!==null)toast('رمز اشتباه است')}};
+ if(taps>=5){taps=0;const p=prompt('رمز مدیریت:');if(p!==null&&en(String(p).trim())===en(String(S.pin))){tab='list';edit=null;renderAdmin();$('#mAdmin').classList.add('on')}else if(p!==null){toast('رمز اشتباه است');
+  if(confirm('رمز را فراموش کرده‌اید؟ با شماره‌ی واتس‌اپ فروشگاه می‌توانید رمز را به 1234 برگردانید. ادامه می‌دهید؟')){
+   const w=prompt('شماره‌ی واتس‌اپ فروشگاه (همان که در تنظیمات ثبت کرده‌اید):');
+   const dg=x=>en(String(x||'')).replace(/\D/g,'').slice(-10);
+   if(w!==null&&dg(S.wa).length===10&&dg(w)===dg(S.wa)){S.pin='1234';saveS().then(()=>toast('رمز به 1234 برگشت ✓ حالا وارد شوید و رمز جدید بگذارید'))}
+   else if(w!==null)toast('شماره با شماره‌ی ثبت‌شده یکی نیست')}}}};
 if(location.hash==='#admin')setTimeout(()=>$('#brand').click(),600);
 
 /* ---------- پنل مدیریت ---------- */
