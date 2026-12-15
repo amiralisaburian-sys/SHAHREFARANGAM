@@ -837,7 +837,8 @@ function renderAdmin(){
   <div class="row"><button class="btn gold" id="ss">ذخیره تنظیمات</button></div>
   <div class="row"><button class="btn ghost" id="ex">⬇ پشتیبان‌گیری</button><button class="btn ghost" id="im">⬆ بازیابی</button></div>
   <input type="file" id="imf" accept=".json" hidden>
-  <div class="row"><button class="btn gold" id="pub">🚀 خروجی انتشار (catalog.json)</button></div>
+  <div class="row"><button class="btn gold" id="pubgh">☁️ انتشار مستقیم برای مخاطبان</button><button class="btn ghost" id="ghkey">🔑 توکن</button></div>
+  <div class="row"><button class="btn ghost" id="pub">🚀 خروجی انتشار (فایل catalog.json)</button></div>
   <p style="color:var(--mut);font-size:12px">اطلاعات روی همین دستگاه ذخیره می‌شود. پشتیبان بگیرید تا از بین نرود. برای اینکه همه کاربران محصولات را ببینند، «خروجی انتشار» را بگیرید و فایل catalog.json را کنار index.html بگذارید.</p>`;
  }
  A.innerHTML=head+body+'</div>';
@@ -892,7 +893,7 @@ function renderAdmin(){
   g('#pm_bf').onclick=()=>{g('#pm_on').checked=true;g('#pm_kind').value='bf';g('#pm_title').value='بلک فرایدی ۱۴۰۵';g('#pm_text').value='تخفیف‌های ویژه فقط تا پایان جشنواره';g('#pm_end').value='2026-11-30T23:59';toast('تنظیم شد؛ «ذخیره تنظیمات» را بزنید')};
   g('#ss').onclick=async()=>{S.wa=g('#sw').value;S.tel=g('#st').value;S.insta=g('#si').value;S.hours=g('#sh').value;S.addr=g('#sa').value;S.pin=g('#sp').value||'1234';S.promoOn=g('#pm_on').checked;S.promoKind=g('#pm_kind').value;S.promoTitle=g('#pm_title').value.trim();S.promoText=g('#pm_text').value.trim();S.promoEnd=g('#pm_end').value;S.coupons=g('#pm_cpn').value;S.wheelOn=g('#wh_on').checked;S.wheel=g('#wh_list').value;S.aucDb=g('#au_db').value.trim();S.card=en(g('#scd').value).replace(/\D/g,'');S.cardName=g('#scn').value.trim();S.bank=g('#sbk').value.trim();S.sheba=g('#ssh').value.trim();
    S.cats=g('#sc').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);S.localEdit=Date.now();try{await saveS()}catch(e){return toast('ذخیره نشد! حافظه‌ی مرورگر در دسترس نیست')}bindConsult();render();toast(!S.wa||/^98\d{10}$/.test(waNum())?'تنظیمات ذخیره شد ✓':'ذخیره شد، اما شماره واتس‌اپ معتبر به نظر نمی‌رسد (مثال: 09121234567)')};
-  g('#pub').onclick=exportCatalog;g('#ex').onclick=exportAll;g('#im').onclick=()=>g('#imf').click();g('#imf').onchange=e=>importAll(e.target.files[0]);
+  g('#pub').onclick=exportCatalog;g('#pubgh').onclick=publishDirect;g('#ghkey').onclick=()=>{const t=(prompt('توکن GitHub جدید را وارد کنید (خالی = حذف توکن):')||'').trim();try{t?localStorage.setItem('sf-gh',t):localStorage.removeItem('sf-gh')}catch(e){}toast(t?'توکن ذخیره شد ✓':'توکن حذف شد')};g('#ex').onclick=exportAll;g('#im').onclick=()=>g('#imf').click();g('#imf').onchange=e=>importAll(e.target.files[0]);
  }
 }
 $('#mAdmin').onclick=e=>{if(e.target.id==='mAdmin')e.target.classList.remove('on')};
@@ -910,10 +911,36 @@ async function importAll(f){if(!f)return;const d=JSON.parse(await f.text());S={.
  for(const p of d.products){p.media=await Promise.all(p.media.map(async m=>({type:m.type,blob:await (await fetch(m.data)).blob()})));await tx('products','readwrite',s=>s.put(p))}
  await load();applyLogo();bindConsult();render();renderAdmin();toast('بازیابی شد ✓')}
 
-async function exportCatalog(){toast('در حال آماده‌سازی…');
+async function buildCatalogBlob(){
  const {pin,catalogVer,localEdit,...st}=S;
- const out={ver:Date.now(),settings:st,products:await Promise.all(products.map(async p=>({...p,media:await Promise.all(p.media.filter(m=>m.type==='image').map(async m=>({type:m.type,data:await shrink(m.blob)})))})))};
- const bl=new Blob([JSON.stringify(out)],{type:'application/json'});
+ const out={ver:Date.now(),settings:st,products:await Promise.all(products.map(async p=>({...p,media:await Promise.all((p.media||[]).filter(m=>m.type==='image').map(async m=>({type:m.type,data:await shrink(m.blob)})))})))};
+ return new Blob([JSON.stringify(out)],{type:'application/json'})}
+const GH_API='https://api.github.com/repos/amiralisaburian-sys/download/contents/catalog.json';
+async function publishDirect(){
+ let tk='';try{tk=localStorage.getItem('sf-gh')||''}catch(e){}
+ if(!tk){tk=(prompt('توکن GitHub را وارد کنید (با github_pat_ شروع می‌شود):')||'').trim();if(!tk)return}
+ toast('در حال آماده‌سازی کاتالوگ…');
+ let bl;try{bl=await buildCatalogBlob()}catch(e){return toast('ساخت کاتالوگ انجام نشد')}
+ if(bl.size>40*1048576)return toast('حجم کاتالوگ زیاد است ('+(bl.size/1048576).toFixed(0)+' مگابایت)؛ عکس‌ها را کم کنید');
+ const b64=(await b2d(bl)).split(',')[1];
+ const H={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json','Content-Type':'application/json'};
+ try{
+  toast('در حال ارسال به GitHub ('+(bl.size/1048576).toFixed(1)+' مگابایت)…');
+  for(let t=0;t<3;t++){
+   const g=await fetch(GH_API+'?ref=main',{headers:H});
+   if(g.status===401){try{localStorage.removeItem('sf-gh')}catch(e){}return toast('توکن نامعتبر یا منقضی است؛ دوباره دکمه را بزنید و توکن جدید بدهید')}
+   let sha;if(g.ok){try{sha=(await g.json()).sha}catch(e){}}
+   const p=await fetch(GH_API,{method:'PUT',headers:H,body:JSON.stringify(Object.assign({message:'Update catalog',content:b64,branch:'main'},sha?{sha}:{}))});
+   if(p.ok){try{localStorage.setItem('sf-gh',tk)}catch(e){}return toast('کاتالوگ منتشر شد ✓ تا چند دقیقه‌ی دیگر برای مخاطبان نمایش داده می‌شود')}
+   if(p.status===409||p.status===422)continue;
+   if(p.status===401){try{localStorage.removeItem('sf-gh')}catch(e){}return toast('توکن نامعتبر است؛ توکن جدید بدهید')}
+   if(p.status===403||p.status===404)return toast('توکن اجازه‌ی نوشتن در مخزن download را ندارد (Contents: Read and write)');
+   return toast('انتشار انجام نشد (کد '+p.status+')')}
+  toast('انتشار انجام نشد؛ دوباره تلاش کنید')
+ }catch(e){toast('اتصال به GitHub برقرار نشد؛ VPN را بررسی کنید')}
+}
+async function exportCatalog(){toast('در حال آماده‌سازی…');
+ const bl=await buildCatalogBlob();
  toast('حجم کاتالوگ: '+(bl.size/1048576).toFixed(1)+' مگابایت'+(bl.size>20971520?' — زیاد است؛ عکس‌ها را کم کنید':'')+' (ویدیوها در کاتالوگ نمی‌آیند)');
  await saveFile('catalog.json',bl)}
 const shrink=b=>new Promise(r=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',0.7))};i.onerror=()=>{URL.revokeObjectURL(u);b2d(b).then(r)};i.src=u});
