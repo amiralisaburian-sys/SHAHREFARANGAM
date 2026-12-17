@@ -766,8 +766,10 @@ setInterval(async()=>{
  if(det){const p=products.find(x=>x.id===aucDetailId);if(p)updAucPanel(p)}else refreshAucGrid()},8000);
 
 /* ---------- ورود مدیریت ---------- */
+/* نسخه‌ی مخاطبان: پنل مدیریت اصلاً در اپ نیست. فقط در admin.html فعال می‌شود. */
+const ADMIN_MODE=false;
 let taps=0,tt;
-$('#brand').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);
+$('#brand').onclick=()=>{if(!ADMIN_MODE)return;taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);
  if(taps>=5){taps=0;
   let lk=0;try{lk=+localStorage.getItem('sf-lock')||0}catch(e){}
   if(Date.now()<lk)return toast('به‌خاطر تلاش‌های ناموفق، ورود تا '+Math.ceil((lk-Date.now())/60000)+' دقیقه‌ی دیگر قفل است');
@@ -834,7 +836,7 @@ function renderAdmin(){
   <label>نام صاحب کارت</label><input class="inp" id="scn" value="${esc(S.cardName)}">
   <label>نام بانک</label><input class="inp" id="sbk" value="${esc(S.bank)}">
   <label>شماره شبا (اختیاری، مثال: IR…)</label><input class="inp" id="ssh" dir="ltr" value="${esc(S.sheba)}">
-  <label>رمز مدیریت</label><input class="inp" id="sp" value="${esc(S.pin)}">
+  <label>رمز مدیریت (حداقل ۶ کاراکتر)</label><input class="inp" id="sp" value="${esc(S.pin)}">
   <label>دسته‌بندی‌ها (با ویرگول جدا کنید)</label><input class="inp" id="sc" value="${esc(S.cats.join('،'))}">
   <div class="row"><button class="btn gold" id="ss">ذخیره تنظیمات</button></div>
   <div class="row"><button class="btn ghost" id="ex">⬇ پشتیبان‌گیری</button><button class="btn ghost" id="im">⬆ بازیابی</button></div>
