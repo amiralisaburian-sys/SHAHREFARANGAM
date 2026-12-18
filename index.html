@@ -989,13 +989,15 @@ async function syncCatalog(manual){
  if(syncing)return;syncing=true;
  try{
   let r=null;
-  const one=async u=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const x=await fetch(u,{cache:'no-store',signal:ac.signal});if(!x.ok)throw 0;return x}finally{clearTimeout(tm)}};
-  try{r=await Promise.any(CAT_URLS.map(one))}catch(e){r=null}
+  const bust=u=>/^https?:/.test(u)?u+(u.includes('?')?'&':'?')+'t='+Date.now():u;
+  const one=async u=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const x=await fetch(bust(u),{cache:'no-store',signal:ac.signal});if(!x.ok)throw 0;return x}finally{clearTimeout(tm)}};
+  try{r=await Promise.any([CAT_URLS[0],CAT_URLS[1]].map(one))}catch(e){r=null}
+  if(!r){try{r=await Promise.any([CAT_URLS[2],CAT_URLS[3]].map(one))}catch(e){r=null}}
   if(!r){if(manual||!products.length)toast('کاتالوگ دریافت نشد؛ اینترنت یا VPN را بررسی کنید');return}
   let d;try{d=await r.json()}catch(e){toast('فایل کاتالوگ خراب است؛ دوباره خروجی انتشار بگیرید و آپلود کنید');return}
   if(!d.ver||!Array.isArray(d.products)){toast('فایل کاتالوگ معتبر نیست');return}
   if(d.ver===S.catalogVer&&products.length){if(manual)toast('محصولات به‌روز است ✓');return}
-  if(S.localEdit){if(manual)toast('روی این گوشی محصولات ویرایش شده؛ برای دریافت کاتالوگ حافظه‌ی اپ را پاک کنید');return}
+  if(S.localEdit&&ADMIN_MODE){if(manual)toast('روی این گوشی محصولات ویرایش شده؛ برای دریافت کاتالوگ حافظه‌ی اپ را پاک کنید');return}
   const n=await applyCatalog(d);
   toast('محصولات به‌روز شد ✓ ('+n+' کالا)');
  }catch(e){toast('خطا در دریافت کاتالوگ: '+((e&&e.message)||'نامشخص'))}
